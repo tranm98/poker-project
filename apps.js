@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', function () {
         isDragging = false;
     });
 
+    table.addEventListener("mousemove", function(event){
+        if (isDragging && event.target.id.startsWith('hand')) {
+            toggleHighlight(event.target);
+        }
+    });
+
 
     table.addEventListener('click', function(event){
         toggleHighlight(event.target);
